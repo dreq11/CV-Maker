@@ -253,3 +253,37 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+    /* the horizontal spin wheel*/
+.cv-marquee {
+    overflow: hidden;
+    position: 20px 0 60px;
+    /*fades the left and right edges of the spin wheel*/
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+.cv-track {
+    display: flex;
+    width: max-content;          /* as wide as all the pictures together */
+    animation: slide 30s linear infinite;
+}
+.cv-track img {
+    height: 320px;
+    width: auto;                 /* keeps each picture's shape */
+    margin-right: 24px;          /* space after every picture */
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+}
+.cv-marquee:hover .cv-track {
+    animation-play-state: paused;
+}
+
+@keyframes slide {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cv-track { animation: none; }
+}
