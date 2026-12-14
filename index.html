@@ -51,14 +51,7 @@
     </section>
         <!-- side bar links-->
 
-        <!-- the horizontal spin wheel-->
-         <section class="cv-marquee">
-    <div class="cv-track" id="cv-track">
-        <img src="images/european.png" alt="European CV">
-        <img src="images/gulf.png" alt="Gulf CV">
-        <img src="images/dev.png" alt="Tech Dev CV">
-    </div>
-        </section>
+      
 
     <section id="templates-section">
         <h2 class="section-title">Type of CVs</h2>
@@ -73,6 +66,7 @@
             <p>Engineered strictly for european tech and academic environments. Features an untra-clean, professional design. required in germany , italy , france and all over europe.</p>
             <a class="btn-select" href="builder.html?tempelate=european">Select format</a>
         </div>
+     
 
         <div class="card" id="gulf-tax-free">
             <span class="card-tag">ATS Approved</span>
@@ -90,6 +84,39 @@
             <a class="btn-select" href="builder.html?tempelate=dev">Select format</a>
         </div>
         </div>
-    </section>
+    </section>   
+        
+    <!-- the horizontal spin wheel-->
+        <section class="carousel">
+            <button class="arrow prev" id="prev" aria-label="Previous"><</button>
+            
+            <div class="scene">
+                <div class="ring" id="ring">
+                    <a class="slide" href="builder.html?tempelate=european">
+                        <img src="images/european.png" alt="European Standard CV">
+                    </a>
+
+                    <a class="slide" href="builder.html?tempelate=gulf">
+                        <img src="images/gulf.png" alt="Gulf Corporate CV"> 
+                    </a>
+                    
+                    <a class="slide" href="builder.html?tempelate=dev">
+                        <img src="images/dev.png" alt="tech dev mininmal CV">
+                    </a>    
+                </div>
+            </div>  
+            
+            <button class="arrow next" id="next" aria-label="Next cv">></button>
+            </section>
+
+        <section class="plans">
+            <div class="plan-card">
+                <h3>Free Plan</h3>
+                <p>Basic CV templates with limited customization options.</p>
+                <p class="price">$0</p>
+                <a class="btn-select" href="#">Select Plan</a>
+        </section>
+                
     <script src="script.js"></script>
     </body>
+    
