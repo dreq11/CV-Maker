@@ -269,14 +269,14 @@ body {
     animation: slide 30s linear infinite;
 }
 .cv-track img {
-    height: 320px;
+    height: 300px;
     width: auto;                 /* keeps each picture's shape */
     margin-right: 24px;          /* space after every picture */
     border-radius: 12px;
     border: 1px solid #e5e7eb;
 }
 .cv-marquee:hover .cv-track {
-    animation-play-state: paused;
+    animation-play-state: paused;/
 }
 
 @keyframes slide {
