@@ -33,7 +33,3 @@ searchBar.addEventListener("input", function(){
     }
     });
 });
-
-// copy the pictures so the strip has two identical halves
-const track = document.getElementById("cv-track");
-track.innerHTML += track.innerHTML;
