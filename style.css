@@ -321,3 +321,32 @@ body {
 @media (max-width: 700px) {
     .scene { --card-w: 170px; --card-h: 240px; }
 }
+
+.plans{
+   display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    text-align: left;
+}
+
+.plan-card{
+   border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.plan-card p {
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.price{
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
