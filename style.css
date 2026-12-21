@@ -255,35 +255,69 @@ body {
 }
 
     /* the horizontal spin wheel*/
-.cv-marquee {
+/* ---- curved infinite carousel ---- */
+.carousel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 40px 20px 100px;
     overflow: hidden;
-    position: 20px 0 60px;
-    /*fades the left and right edges of the spin wheel*/
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
 }
 
-.cv-track {
-    display: flex;
-    width: max-content;          /* as wide as all the pictures together */
-    animation: slide 30s linear infinite;
+.scene {
+    --card-w: 240px;
+    --card-h: 320px;
+    position: relative;
+    width: min(1000px, 100%);
+    height: var(--card-h);
+    perspective: 1000px;          /* makes the turned cards look bent */
 }
-.cv-track img {
-    height: 300px;
-    width: auto;                 /* keeps each picture's shape */
-    margin-right: 24px;          /* space after every picture */
+
+.ring {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--card-w);
+    height: var(--card-h);
+    transition: transform 0.75s ease, opacity 0.75s ease;
+}
+
+.slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;            /* crops instead of squashing */
+    object-position: top left;
     border-radius: 12px;
     border: 1px solid #e5e7eb;
-}
-.cv-marquee:hover .cv-track {
-    animation-play-state: paused;/
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
 }
 
-@keyframes slide {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
+.arrow {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: #000;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 5;
+    transition: background 0.2s ease;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .cv-track { animation: none; }
+.arrow:hover {
+    background: #374151;
+}
+
+@media (max-width: 700px) {
+    .scene { --card-w: 170px; --card-h: 240px; }
 }
